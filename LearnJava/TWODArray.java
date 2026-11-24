@@ -560,9 +560,178 @@ public class TWODArray {
         }
         return false;
    }
+
+   // 125. valid palindrome(method-1)
+   
+    //problem: valid palindrome
+    //Approach 1: reverse string
+    //class used: StringBulider
+    //Reason : string builder provides reverse() method
+    //Easy to understan approach
+    //good starting approach
+    //time compl:
+    //spac compl:
+    
+  // Testing method
+  public static void validPalindrome(String input)
+  {
+      boolean ans = ispalindrome(input);
+
+      System.out.println("Input: " + input);
+      System.out.println("Answer: " + ans);
+  }
+
+  // Logic method
+  public static boolean ispalindrome(String input)
+  {
+      // Step 1: Convert to lowercase
+      input = input.toLowerCase();
+
+      // Step 2: Keep only letters and digits
+      String cleaned = "";
+
+      for(int i = 0; i < input.length(); i++)
+      {
+          char currentCharacter = input.charAt(i);
+
+          if(Character.isLetterOrDigit(currentCharacter))
+          {
+              cleaned += currentCharacter;
+          }
+      }
+
+      // Step 3: Reverse the string
+      StringBuilder builder = new StringBuilder(cleaned);
+      String reversed = builder.reverse().toString();
+
+      // Step 4: Compare
+      return cleaned.equals(reversed);
+
+    }
+
+    //leetcode 125 second method
+    //approach 2 clean string using string builder
+    //reason: avoid creating multiple string object while cleanig
+    public static void testPalindrome(String input)
+    {
+      boolean ans = itpalindrome(input);
+
+      System.out.println("Input: " + input);
+      System.out.println("Answer: " + ans);
+    }
+
+    //true - if palindrome
+    public static boolean itpalindrome(String input)
+    {
+      // Step 1: Convert to lowercase
+      input = input.toLowerCase();
+
+      //string builder as it has append() method toavoid creating new string to hold
+      StringBuilder cleaned = new StringBuilder();
+      for(int  i = 0; i < input.length(); i++)
+      {
+        char currentCharacter = input.charAt(i);//pick one char from input
+        if(Character.isLetterOrDigit(currentCharacter))
+          {
+              cleaned.append(currentCharacter);
+          }
+      }
+
+      //reverse 
+      StringBuilder reversBuilder = new StringBuilder();
+      reversBuilder.reverse();// cleaned is reverse here
+
+      //compare
+      return cleaned.toString().equals(reversBuilder.toString());
+    }
+
+    //approach 3  using the two pointer
+    // only traversla is required ,no extra object
+    public static void isPalindrome(String input)
+
+    {
+      //convert to lowercase
+      input = input.toLowerCase();
+      //two pointer
+      int left = 0;
+      int rigth = input.length()-1;
+      while(left < rigth)
+      {
+        
+      }
+    }
+
+
+    //problem: decode compressed string
+    //input: [a3b2c]
+    //o/p: aaabbc 
+    //assumption: evrey char followed by the digit
+    //using the string builder: coz we dont know the size of output
+
+    //test mthod
+    public static void testDecode(String input)
+    {
+      System.out.println("input: " + input);
+      System.out.println("output: " + decode(input));
+    
+    }
+
+    //decode method
+    public static String decode(String input)
+    {
+      StringBuilder answer = new StringBuilder();
+      for(int i = 0; i < input.length(); i=i+2)
+      {
+        ///read chars;
+        char currentCharacter = input.charAt(i);
+        //read num
+        int number = input.charAt(i+1) - '0';//parasing-- conv one formating to other
+        /// number = number * 10(input.charAt(i)-'0')
+        //append
+        for(int count = 1 ; count <= number; count++)
+        {
+          answer.append(currentCharacter);
+        }
+      }
+      return answer.toString();
+    }
+
+    //66. Plus One
+    public static int plusOne(int[] digits) 
+    {
+        // int[] ans = new int[digits.length];
+
+        // int index = 0;
+        int num = 0;
+        int res = 0;
+        for(int i = 0 ; i < digits.length; i++)
+        {
+          num = num * 10 + digits[i] ;
+          res = num + 1;
+        }
+
+        return res;
+    }
+
   
   public static void main(String[] args)
   {
+  
+    int[] val = {4,3,2,1};
+    System.out.println(plusOne(val));
+
+
+    validPalindrome("madam");
+    validPalindrome("race a car");
+    validPalindrome("A man, a plan, a canal: Panama");
+    validPalindrome("12321");
+    validPalindrome("hello");
+    validPalindrome("");
+    
+
+    testPalindrome("A man, a plan, a canal: Panama");
+    testDecode("a24g5g");
+
     int [] [] arr = 
     {
       {11,12,13,14,44},

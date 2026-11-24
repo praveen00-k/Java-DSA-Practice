@@ -1,48 +1,35 @@
 public class MyStack {
-    private int top = -1;
-    private int size;
-    private int values[];
-
-    public MyStack(int sizeOfStack)
+    public static void main(String[] args)
     {
-        this.values = new int[sizeOfStack];
-        this.size = sizeOfStack;
-    }
+        Stack stack = new Stack(5);
+        System.out.println("IsEmpty: "+ stack.isEmpty());
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        stack.push(40);
+        stack.push(50);
 
-    public void push(int value)
-    {
+        System.out.println();
+        stack.display();
         
-        if (this.top == this.size-1)
-        {
-            System.out.println("Stack is full murkha");
-            return;
-        }
+        System.out.println();
 
-        this.top++;
-        this.values[this.top] = value;
-    }
-
-    public int peek()
-    {
-        if (this.top == -1)
-        {
-            System.out.println("Stack is empty idiot");
-            return -1000;
-        }
+        System.out.println("top elements: " + stack.stackTop());
+        System.out.println();
+        System.out.println("elements at pos 1:" + stack.peek(1));
+        System.out.println("elements at pos 2:" + stack.peek(2));
+        System.out.println("elements at pos 3:" + stack.peek(3));
+        System.out.println("elements at pos 4:" + stack.peek(4));
         
-        return this.values[this.top];
-    }
+        System.out.println();
 
-    public int pop()
-    {
-        if (this.top == -1)
-        {
-            System.out.println("Stack is empty idiot");
-            return -1000;
-        }
+        System.out.println("deleted: " + stack.pop());
+        System.out.println("deleted: " + stack.pop());
 
-        int index = this.top;
-        this.top--;
-        return this.values[index];
+        stack.display();
+
+        System.out.println();
+        System.out.println("isempty: " + stack.isEmpty());
+        System.out.println("isfull: " + stack.isFull());
     }
 }

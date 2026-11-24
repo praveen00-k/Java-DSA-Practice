@@ -708,6 +708,59 @@ public class twoSm {
         return -1;
     }
 
+    //414. leetcode Third Maximum Number
+     public static int thirdMax(int[] nums) {
+        long first = Long.MIN_VALUE;
+        long second = Long.MIN_VALUE;
+        long third = Long.MIN_VALUE;
+        for(int n : nums)
+        {
+            if( n > first)
+            {
+                third = second;
+                second = first;
+                first = n;
+            }else if( n >second && n < first)
+            {
+                third = second;
+                second = n;
+            }
+            else if(  n > third && n < second)
+            {
+                third = n;
+            }
+        }
+        if( third == Long.MIN_VALUE)
+        {
+            return (int)first;
+        }
+        else{
+            return (int)third;
+        }
+    }
+
+    //1475. Final Prices With a Special Discount in a Shop
+
+    public int[] finalPrices(int[] prices) {
+        int[] ans = new int[prices.length];
+
+        for( int  i = 0 ; i < prices.length; i++)
+        {
+            ans[i] = prices[i];
+            for( int  j = i+1; j < prices.length; j++)
+            {
+                if(prices[j] <= prices[i])
+                {
+                    ans[i] = prices[i] - prices[j];
+                    break;
+                }
+            }
+        }
+        return ans;
+    }
+
+    
+
   public static void main(String[] args) {
     int[] arr = {1,2,2};
     System.out.println(singleNumber(arr));
