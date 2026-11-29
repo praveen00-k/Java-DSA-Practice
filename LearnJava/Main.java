@@ -1,5 +1,6 @@
 class Linked{
     Node head;
+    Node tail;
 
     //insert at the end
     void insertAtEnd(int val)
@@ -24,7 +25,7 @@ class Linked{
     {
         Node node = new Node(val);
         node.next = head;
-        head =node;
+        head = node;
     }
 
     //insert at the specific index
@@ -90,6 +91,117 @@ class Linked{
         temp.next =node;
     }
 
+    //deleteFirst()
+    public void deleteFirst()
+    {
+        //when list is empty no node
+        if(head == null)
+        {
+            System.out.println("list is empty");
+            return ;
+        }
+
+        //when only one node
+        if(head == tail)
+        {
+            head = null;
+            tail = null;
+            return ;
+        }
+        head = head.next;
+    }
+
+    //delete the last node
+    public void deleteLast()
+    {
+        if(head == null)
+        {
+            System.out.println("list is empty");
+            return ;
+        }
+
+        if(head.next == null)
+        {
+            head = null;
+            tail = null;
+            return ;
+        }
+
+        Node temp = head;
+        while(temp.next.next != null)
+        {
+            temp = temp.next;
+        }
+
+        temp.next = null;
+        tail = temp;
+    }
+
+    //delete at specific index
+    public void deleteAtIndex(int index)
+    {
+        if(index < 0 || index >= size())
+        {
+            System.out.println("invalid index");
+            return ;
+        }
+
+        if(index == 0)
+        {
+            deleteFirst();
+            return ;
+        }
+
+        Node temp = head;
+
+        for(int i = 0; i < index-1; i++)
+        {
+            temp = temp.next;
+        }
+
+        temp.next = temp.next.next;
+
+        if(temp.next == null)
+        {
+            tail = temp;
+        }
+    }
+
+    //delete a node by value;
+    public void deleteByvalue(int val)
+    {
+        if(head == null)
+        {
+            System.out.println("list is empty");
+            return ;
+        }
+
+        if(head.data == val)
+        {
+            deleteFirst();
+            return ;
+        }
+
+        Node temp = head;
+        while(temp.next != null && temp.next.data != val)
+        {
+            temp = temp.next;
+        }
+
+        if(temp.next == null)
+        {
+            System.out.println("value not found");
+            return ;
+        }
+
+        temp.next = temp.next.next;
+        if(temp.next == null)
+        {
+            tail = temp;
+        }
+    }
+
+
     //display
     void display()
     {
@@ -101,6 +213,8 @@ class Linked{
         }
         System.out.println();
     }
+
+    
     public static void main(String[] args) 
     {
         //creating new node
