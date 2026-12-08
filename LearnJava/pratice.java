@@ -1,3 +1,6 @@
+import java.lang.reflect.Array;
+import java.util.Arrays;
+
 class pratice {
   //1.print hello
   static void print(){
@@ -69,6 +72,8 @@ class pratice {
 
   
 
+   
+
   public static void main(String[] args) {
     //print hello
     print();
@@ -118,6 +123,8 @@ class pratice {
     double area2 = trianle(45,25);
     System.out.println("area of trianlge= "+ area2);
 
+
+    
 
   }
 }

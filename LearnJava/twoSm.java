@@ -759,6 +759,63 @@ public class twoSm {
         return ans;
     }
 
+    //house robber problem
+    public int rob(int[] nums)
+    {
+        if(nums == null || nums.length == 0)
+        {
+            return 0;
+        }
+        if(nums.length == 1)
+        {
+            return nums[0];
+        }
+
+        int prev1 = nums[0];
+        int prev2 = Math.max(nums[0], nums[1]);
+
+        for(int i = 2; i < nums.length; i++)
+        {
+            int current = Math.max(prev2, prev1 + nums[i]);
+            prev1 = prev2;
+            prev2 = current;
+        }
+        return prev2;
+    }
+    // int n = arr.length;
+    // boolean[] visited = new boolean[n];
+    // for(int i = 0; i < n; i++)
+    // {
+    //   if(visited[i]) continue;
+    //   int count = 1;
+    //   for(int j = i + 1; j < n; j++)
+    //   {
+    //     if(arr[i] == arr[j])
+    //     {
+    //       count++;
+    //       visited[j] = true;
+    //     }
+    //   }
+    //   if(count > 1)
+    //   {
+    //     System.out.print(arr[i] + " ");
+    //   }
+    // }
+
+    int n = arr.length;
+    boolean [] arr1 = new boolean[n];
+    for(int i = 0; i <n; i++)
+    {
+      if(arr1[arr[i]] == true)
+      {
+        System.out.print(arr[i] + " ");
+      }
+      else
+      {
+        arr1[arr[i]] = true;
+      }
+    }
+    return false;
     
 
   public static void main(String[] args) {
@@ -811,5 +868,6 @@ public class twoSm {
         // int[] nums = {2, 0, 2, 0, 1, 1};
         // sortColors(nums);
         // System.out.println(Arrays.toString(nums));
+
       }
 }

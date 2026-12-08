@@ -28,8 +28,11 @@
 
 //         stack.display();
 
-//         System.out.println();
+//         System.out.println();u
 //         System.out.println("isempty: " + stack.isEmpty());
 //         System.out.println("isfull: " + stack.isFull());
 //     }
 // }
+
+//stack - interview question 10 without using what is  this type of question
+//1. 
